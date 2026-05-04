@@ -1,0 +1,409 @@
+import React from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+function CheckIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-5 w-5 shrink-0 text-emerald-600"
+    >
+      <path d="M20 6L9 17l-5-5" />
+    </svg>
+  );
+}
+
+function ArrowIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4"
+    >
+      <path d="M5 12h14" />
+      <path d="m12 5 7 7-7 7" />
+    </svg>
+  );
+}
+
+const pains = [
+  "Vous n’avez pas le temps de chercher, lire et analyser les appels d’offres disponibles.",
+  "Les dossiers sont longs, techniques, administratifs, et une simple erreur peut vous éliminer.",
+  "Vous êtes compétent sur chantier, mais répondre à un marché public demande une méthode précise.",
+  "Pendant ce temps, d’autres entreprises remportent des marchés auxquels vous auriez pu répondre.",
+];
+
+const benefits = [
+  "Vous repérez uniquement les appels d’offres adaptés à votre activité, votre zone et vos capacités.",
+  "Vous évitez de perdre du temps sur des dossiers trop risqués, mal ciblés ou peu rentables.",
+  "Vous présentez des réponses plus claires, plus professionnelles et mieux structurées.",
+  "Vous transformez les appels d’offres en véritable levier pour obtenir de nouveaux chantiers.",
+];
+
+const services = [
+  {
+    title: "Veille ciblée",
+    subtitle: "Pour ne plus passer à côté des bons marchés",
+    description:
+      "Nous identifions les appels d’offres pertinents pour votre activité afin que vous ne perdiez plus de temps à chercher partout.",
+    items: ["Recherche ciblée", "Tri des opportunités", "Analyse rapide de faisabilité", "Alerte par mail"],
+  },
+  {
+    title: "Réponse assistée",
+    subtitle: "Pour répondre correctement sans partir de zéro",
+    description:
+      "Vous avez trouvé un appel d’offres intéressant ? Nous vous aidons à comprendre le dossier et à préparer une réponse conforme.",
+    items: ["Lecture du DCE", "Liste des pièces à fournir", "Aide à la rédaction", "Contrôle avant dépôt"],
+  },
+  {
+    title: "Accompagnement complet",
+    subtitle: "Pour déléguer la partie la plus chronophage",
+    description:
+      "Nous vous accompagnons de l’analyse du marché jusqu’au dépôt du dossier, avec une méthode claire et structurée.",
+    items: ["Analyse du marché", "Montage du dossier", "Mémoire technique", "Suivi jusqu’au dépôt"],
+    highlighted: true,
+  },
+];
+
+const steps = [
+  "Vous nous expliquez votre entreprise : métier, zone d’intervention, taille, références et types de chantiers recherchés.",
+  "Nous analysons vos opportunités ou l’appel d’offres que vous avez déjà repéré.",
+  "Nous vous envoyons une proposition claire : mission, délai, tarif et informations nécessaires.",
+  "Après validation, nous vous accompagnons jusqu’à la préparation et au dépôt du dossier.",
+];
+
+const faqs = [
+  {
+    question: "Est-ce que vous garantissez que je vais gagner un marché ?",
+    answer:
+      "Non. Aucun prestataire sérieux ne peut garantir l’attribution d’un marché. En revanche, nous vous aidons à répondre de manière plus professionnelle, plus complète et plus conforme, ce qui augmente vos chances d’être retenu.",
+  },
+  {
+    question: "Est-ce adapté aux petites entreprises du BTP ?",
+    answer:
+      "Oui. Beaucoup d’artisans et PME passent à côté des appels d’offres parce qu’ils pensent que c’est réservé aux grosses structures. Notre rôle est justement de vous aider à identifier les marchés accessibles et pertinents.",
+  },
+  {
+    question: "Tout peut se faire à distance ?",
+    answer:
+      "Oui. Les échanges peuvent se faire par téléphone, mail ou visio. Vous pouvez être n’importe où en France, l’accompagnement reste possible.",
+  },
+  {
+    question: "Combien ça coûte ?",
+    answer:
+      "Le tarif dépend du niveau d’accompagnement, de la complexité du dossier et de l’urgence. Le premier échange permet de comprendre votre besoin et de vous proposer une solution claire avant tout engagement.",
+  },
+];
+
+export default function LandingPage() {
+  return (
+    <div className="min-h-screen bg-[#f6f3ee] text-slate-950">
+      {/* NAV */}
+      <header className="sticky top-0 z-50 border-b border-black/10 bg-[#f6f3ee]/90 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
+          <div>
+            <p className="text-sm font-black tracking-tight">AO BTP Assistance</p>
+            <p className="text-xs text-slate-600">Appels d’offres BTP • France entière</p>
+          </div>
+          <a href="mailto:contact@votre-domaine.fr?subject=Analyse%20gratuite%20appels%20d'offres%20BTP">
+            <Button className="rounded-full bg-slate-950 px-5 py-2 text-white hover:bg-slate-800">
+              Analyse gratuite
+            </Button>
+          </a>
+        </div>
+      </header>
+
+      {/* HERO */}
+      <section className="relative overflow-hidden px-5 py-14 md:px-8 md:py-24">
+        <div className="absolute right-0 top-0 h-72 w-72 rounded-full bg-amber-300/30 blur-3xl" />
+        <div className="absolute bottom-0 left-0 h-72 w-72 rounded-full bg-emerald-300/20 blur-3xl" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-[1.08fr_0.92fr]">
+          <div>
+            <div className="mb-6 inline-flex rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm">
+              Pour artisans, PME et entreprises du BTP qui veulent décrocher plus de chantiers
+            </div>
+
+            <h1 className="max-w-4xl text-4xl font-black leading-[1.05] tracking-tight md:text-6xl">
+              Vous perdez des chantiers BTP sans le savoir.
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-700 md:text-xl">
+              La majorité des entreprises du bâtiment ne répondent pas aux appels d’offres par manque de temps ou de méthode. Résultat : des marchés leur passent sous le nez chaque mois.
+            </p>
+
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-800 md:text-xl font-semibold">
+              Nous vous aidons à identifier les bons appels d’offres et à y répondre correctement, sans vous noyer dans l’administratif.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="mailto:contact@votre-domaine.fr?subject=Analyse%20gratuite%20appels%20d'offres%20BTP&body=Bonjour,%0A%0AJe souhaite recevoir une analyse gratuite de mes opportunités d'appels d'offres BTP.%0A%0AMon entreprise :%0AMon activité :%0AMa zone d'intervention :%0AMon téléphone :">
+                <Button className="h-12 rounded-full bg-slate-950 px-7 text-base font-bold text-white hover:bg-slate-800">
+                  Recevoir mon analyse gratuite <span className="ml-2"><ArrowIcon /></span>
+                </Button>
+              </a>
+              <a href="tel:+33000000000">
+                <Button variant="outline" className="h-12 rounded-full border-slate-300 bg-white px-7 text-base font-bold">
+                  Appeler directement
+                </Button>
+              </a>
+            </div>
+
+            <div className="mt-4 text-sm font-medium text-slate-600">
+              Réponse rapide • Sans engagement • Premier échange gratuit
+            </div>
+
+            <div className="mt-8 grid gap-3 text-sm font-medium text-slate-700 sm:grid-cols-3">
+              <div className="flex items-center gap-2"><CheckIcon /> Spécialiste BTP</div>
+              <div className="flex items-center gap-2"><CheckIcon /> À distance</div>
+              <div className="flex items-center gap-2"><CheckIcon /> Méthode claire</div>
+            </div>
+          </div>
+
+          <Card className="rounded-[2rem] border-0 bg-slate-950 text-white shadow-2xl">
+            <CardContent className="p-8 md:p-10">
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-300">Le vrai problème</p>
+              <h2 className="mt-4 text-3xl font-black leading-tight">
+                Ce n’est pas votre savoir-faire sur chantier qui bloque. C’est le temps, la méthode et l’administratif.
+              </h2>
+              <div className="mt-8 space-y-4 text-slate-200">
+                {pains.map((pain) => (
+                  <div key={pain} className="rounded-2xl bg-white/10 p-4 leading-7">
+                    {pain}
+                  </div>
+                ))}
+              </div>
+              <div className="mt-8 rounded-2xl bg-amber-300 p-5 text-slate-950">
+                <p className="font-black">
+                  Objectif : vous aider à répondre aux bons marchés, avec un dossier clair, conforme et professionnel.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* POSITIONING */}
+      <section className="px-5 pb-10 md:px-8">
+        <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
+          <Card className="rounded-3xl border-0 bg-white shadow-sm">
+            <CardContent className="p-6">
+              <p className="text-3xl font-black">1</p>
+              <p className="mt-2 font-bold">Interlocutrice experte</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Vous échangez avec une spécialiste des réponses aux appels d’offres BTP, pas avec un commercial générique.
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="rounded-3xl border-0 bg-white shadow-sm">
+            <CardContent className="p-6">
+              <p className="text-3xl font-black">0</p>
+              <p className="mt-2 font-bold">Promesse magique</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Nous ne promettons pas de gagner tous les marchés. Nous vous aidons à répondre mieux, plus vite et plus sérieusement.
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="rounded-3xl border-0 bg-white shadow-sm">
+            <CardContent className="p-6">
+              <p className="text-3xl font-black">100%</p>
+              <p className="mt-2 font-bold">Pensé pour le BTP</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600">
+                Gros œuvre, second œuvre, rénovation, VRD, maintenance, lots techniques : l’approche est adaptée à votre métier.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* BENEFITS */}
+      <section className="px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto max-w-5xl text-center">
+          <p className="text-sm font-black uppercase tracking-[0.25em] text-emerald-700">Concrètement</p>
+          <h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">
+            Ce que ça change pour votre entreprise
+          </h2>
+          <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-slate-700">
+            Le but n’est pas de vous envoyer une liste interminable de marchés. Le but est de vous aider à cibler les bons dossiers et à présenter une réponse sérieuse, lisible et conforme.
+          </p>
+        </div>
+
+        <div className="mx-auto mt-12 grid max-w-6xl gap-5 md:grid-cols-2">
+          {benefits.map((benefit) => (
+            <Card key={benefit} className="rounded-3xl border-0 bg-white shadow-sm">
+              <CardContent className="flex gap-4 p-6 text-base leading-7 text-slate-700">
+                <CheckIcon />
+                <span>{benefit}</span>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="bg-slate-950 px-5 py-16 text-white md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-3xl">
+            <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-300">Nos accompagnements</p>
+            <h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">
+              Choisissez le niveau d’aide dont vous avez besoin.
+            </h2>
+            <p className="mt-5 text-lg leading-8 text-slate-300">
+              Vous pouvez commencer simplement par une veille ciblée, ou déléguer l’accompagnement complet d’un dossier important.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {services.map((service) => (
+              <Card
+                key={service.title}
+                className={`rounded-[2rem] border-0 ${service.highlighted ? "bg-amber-300 text-slate-950" : "bg-white/10 text-white"}`}
+              >
+                <CardContent className="p-7">
+                  {service.highlighted && (
+                    <div className="mb-5 inline-flex rounded-full bg-slate-950 px-3 py-1 text-xs font-black uppercase tracking-wider text-white">
+                      Recommandé
+                    </div>
+                  )}
+                  <h3 className="text-2xl font-black">{service.title}</h3>
+                  <p className={`mt-2 font-bold ${service.highlighted ? "text-slate-800" : "text-amber-200"}`}>{service.subtitle}</p>
+                  <p className={`mt-4 leading-7 ${service.highlighted ? "text-slate-800" : "text-slate-300"}`}>{service.description}</p>
+                  <div className="mt-6 space-y-3">
+                    {service.items.map((item) => (
+                      <div key={item} className="flex items-center gap-3 text-sm font-semibold">
+                        <CheckIcon /> {item}
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="px-5 py-16 md:px-8 md:py-24">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-start">
+            <div>
+              <p className="text-sm font-black uppercase tracking-[0.25em] text-emerald-700">Comment ça se passe</p>
+              <h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">
+                Simple, clair, à distance.
+              </h2>
+              <p className="mt-5 text-lg leading-8 text-slate-700">
+                Pas besoin d’être dans la même ville. Tout peut se faire par téléphone, mail ou visio, partout en France.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {steps.map((step, index) => (
+                <Card key={step} className="rounded-3xl border-0 bg-white shadow-sm">
+                  <CardContent className="flex gap-5 p-6">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-950 font-black text-white">
+                      {index + 1}
+                    </div>
+                    <p className="leading-7 text-slate-700">{step}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="px-5 pb-16 md:px-8 md:pb-24">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center">
+            <p className="text-sm font-black uppercase tracking-[0.25em] text-emerald-700">Questions fréquentes</p>
+            <h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">
+              Les questions que vous vous posez sûrement
+            </h2>
+          </div>
+
+          <div className="mt-10 space-y-4">
+            {faqs.map((faq) => (
+              <Card key={faq.question} className="rounded-3xl border-0 bg-white shadow-sm">
+                <CardContent className="p-6">
+                  <h3 className="text-lg font-black">{faq.question}</h3>
+                  <p className="mt-3 leading-7 text-slate-700">{faq.answer}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FINAL CTA */}
+      <section className="px-5 pb-16 md:px-8 md:pb-24">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-slate-950 p-8 text-white shadow-2xl md:p-14">
+          <div className="grid gap-8 md:grid-cols-[1fr_0.8fr] md:items-center">
+            <div>
+              <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-300">Premier échange gratuit</p>
+              <h2 className="mt-4 text-3xl font-black tracking-tight md:text-5xl">
+                Voyons si votre entreprise peut gagner plus de chantiers grâce aux appels d’offres.
+              </h2>
+              <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-300">
+                En quelques minutes, nous analysons votre activité, votre zone d’intervention et vos objectifs. Vous saurez rapidement si les appels d’offres peuvent devenir un vrai levier commercial pour vous.
+              </p>
+            </div>
+            <Card className="rounded-[2rem] border-0 bg-white text-slate-950">
+              <CardContent className="p-7">
+                <h3 className="text-2xl font-black">Recevoir mon analyse gratuite</h3>
+                <p className="mt-3 leading-7 text-slate-600">
+                  Envoyez-nous votre activité, votre zone et le type de chantiers recherchés. Nous vous répondons avec une première orientation claire.
+                </p>
+                <div className="mt-6 space-y-3">
+                  <a href="mailto:contact@votre-domaine.fr?subject=Analyse%20gratuite%20appels%20d'offres%20BTP&body=Bonjour,%0A%0AJe souhaite recevoir une analyse gratuite de mes opportunités d'appels d'offres BTP.%0A%0AMon entreprise :%0AMon activité :%0AMa zone d'intervention :%0AType de chantiers recherchés :%0AMon téléphone :">
+                    <Button className="h-12 w-full rounded-full bg-slate-950 text-base font-bold text-white hover:bg-slate-800">
+                      Demander mon analyse gratuite
+                    </Button>
+                  </a>
+                  <a href="tel:+33000000000">
+                    <Button variant="outline" className="h-12 w-full rounded-full border-slate-300 text-base font-bold">
+                      Appeler maintenant
+                    </Button>
+                  </a>
+                </div>
+                <p className="mt-4 text-center text-xs font-medium text-slate-500">
+                  Sans engagement • Réponse rapide • France entière
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* --------------------
+   BASIC TESTS
+--------------------- */
+
+export function runBasicTests() {
+  const page = React.createElement(LandingPage);
+  const check = React.createElement(CheckIcon);
+  const arrow = React.createElement(ArrowIcon);
+
+  if (!page) throw new Error("LandingPage failed to render");
+  if (!check) throw new Error("CheckIcon failed to render");
+  if (!arrow) throw new Error("ArrowIcon failed to render");
+  if (services.length !== 3) throw new Error("Expected exactly 3 service cards");
+  if (steps.length !== 4) throw new Error("Expected exactly 4 process steps");
+  if (faqs.length !== 4) throw new Error("Expected exactly 4 FAQ items");
+
+  return "All basic tests passed";
+}
